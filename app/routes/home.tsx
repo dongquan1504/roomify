@@ -2,7 +2,7 @@ import type { Route } from "./+types/home";
 import Navbar from "../../components/Navbar";
 import { ArrowRight, ArrowUpRight, Clock, Layers } from "lucide-react";
 import Button from "../../components/ui/Button";
-// import Upload from "../../components/Upload";
+import Upload from "../../components/Upload";
 import { useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { createProject, getProjects } from "../../lib/puter.action";
@@ -33,21 +33,21 @@ export default function Home() {
         timestamp: Date.now()
       }
 
-      const saved = await createProject({ item: newItem, visibility: 'private' });
+      // const saved = await createProject({ item: newItem, visibility: 'private' });
 
-      if (!saved) {
-        console.error("Failed to create project");
-        return false;
-      }
+      // if (!saved) {
+      //   console.error("Failed to create project");
+      //   return false;
+      // }
 
-      setProjects((prev) => [saved, ...prev]);
+      // setProjects((prev) => [saved, ...prev]);
 
       navigate(`/visualizer/${newId}`, {
-        state: {
-          initialImage: saved.sourceImage,
-          initialRendered: saved.renderedImage || null,
-          name
-        }
+        // state: {
+        //   initialImage: saved.sourceImage,
+        //   initialRendered: saved.renderedImage || null,
+        //   name
+        // }
       });
 
       return true;
@@ -56,15 +56,15 @@ export default function Home() {
     }
   }
 
-  // useEffect(() => {
-  //   const fetchProjects = async () => {
-  //     const items = await getProjects();
+  useEffect(() => {
+    const fetchProjects = async () => {
+      const items = await getProjects();
 
-  //     setProjects(items)
-  //   }
+      setProjects(items)
+    }
 
-  //   fetchProjects();
-  // }, []);
+    fetchProjects();
+  }, []);
 
   return (
     <div className="home">
@@ -108,7 +108,7 @@ export default function Home() {
               <p>Supports JPG, PNG, formats up to 10MB</p>
             </div>
 
-            {/* <Upload onComplete={handleUploadComplete} /> */}
+            <Upload onComplete={handleUploadComplete} />
           </div>
         </div>
       </section>
