@@ -55,8 +55,8 @@ export const createProject = async ({ item, visibility = "private" }: CreateProj
 
     const payload = {
         ...rest,
-        // sourceImage: resolvedSource,
-        // renderedImage: resolvedRender,
+        sourceImage: resolvedSource,
+        renderedImage: resolvedRender,
     }
 
     try {
