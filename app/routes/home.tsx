@@ -33,21 +33,21 @@ export default function Home() {
         timestamp: Date.now()
       }
 
-      // const saved = await createProject({ item: newItem, visibility: 'private' });
+      const saved = await createProject({ item: newItem, visibility: 'private' });
 
-      // if (!saved) {
-      //   console.error("Failed to create project");
-      //   return false;
-      // }
+      if (!saved) {
+        console.error("Failed to create project");
+        return false;
+      }
 
-      // setProjects((prev) => [saved, ...prev]);
+      setProjects((prev) => [saved, ...prev]);
 
       navigate(`/visualizer/${newId}`, {
-        // state: {
-        //   initialImage: saved.sourceImage,
-        //   initialRendered: saved.renderedImage || null,
-        //   name
-        // }
+        state: {
+          initialImage: saved.sourceImage,
+          initialRendered: saved.renderedImage || null,
+          name
+        }
       });
 
       return true;
